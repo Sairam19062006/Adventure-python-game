@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="inventory-container">
+    <h2 class="text-center mb-4">Inventory</h2>
+    
+    {% if inventory %}
+    <div class="inventory-items mb-4">
+        <ul class="list-group">
+            {% for item in inventory %}
+            <li class="list-group-item">{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">Your inventory is empty.</div>
+    {% endif %}
+    
+    <div class="text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Game</a>
+    </div>
+</div>
+{% endblock %}

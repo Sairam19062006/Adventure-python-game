@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="game-container">
+    <div class="scene-description p-4 mb-4 bg-dark text-white rounded">
+        <h2>{{ scene|title }}</h2>
+        <p>{{ description }}</p>
+        
+        {% if response %}
+        <div class="alert alert-{{ response.type }} mt-3 animate__animated animate__fadeIn">
+            {{ response.message }}
+            {% if response.achievement %}
+            <div class="achievement-badge mt-2">
+                🏆 Achievement Unlocked: {{ response.achievement }}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="choices">
+        <form action="{{ url_for('action') }}" method="post">
+            {% for choice in choices %}
+            <button type="submit" name="choice" value="{{ choice.value }}" 
+                    class="btn btn-primary btn-block mb-2 choice-btn"
+                    data-sound="{{ choice.sound if choice.sound else '' }}">
+                {{ choice.text }}
+            </button>
+            {% endfor %}
+        </form>
+    </div>
+</div>
+{% endblock %}

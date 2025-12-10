@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Dungeon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dungeon-bg">
+    <div class="container mt-4">
+        <header class="text-center mb-4">
+            <h1 class="display-4 text-danger">Escape Dungeon</h1>
+            <div class="health-bar mb-3">
+                <div class="progress">
+                    <div class="progress-bar bg-danger" role="progressbar" 
+                         style="width: {{ (player.health / player.max_health) * 100 }}%" 
+                         aria-valuenow="{{ player.health }}" 
+                         aria-valuemin="0" 
+                         aria-valuemax="{{ player.max_health }}">
+                        Health: {{ player.health }}/{{ player.max_health }}
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    
+    <div class="sound-toggle">
+        <button id="soundToggle" class="btn btn-sm btn-secondary">🔊 Sound On</button>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
